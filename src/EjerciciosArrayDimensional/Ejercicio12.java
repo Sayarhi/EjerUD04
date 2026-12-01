@@ -43,5 +43,7 @@ public class Ejercicio12 {
         for (int muestra : num) {
             System.out.printf("%4d", muestra);
         }
+
+        
     }
 }
