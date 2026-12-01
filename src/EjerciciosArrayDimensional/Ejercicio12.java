@@ -44,6 +44,15 @@ public class Ejercicio12 {
             System.out.printf("%4d", muestra);
         }
 
+        for(int i =0;i<num.length;i++){
+            System.out.println("Dime el valor inicial que vamos a cambiar de posición: ");
+            inicial[i]=sc.nextInt();
+        }
+        for(int i =0;i<num.length;i++){
+            System.out.println("Dime el del final: ");
+            fin[i]=sc.nextInt();
+        }
+
         
     }
 }
