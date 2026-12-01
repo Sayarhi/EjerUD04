@@ -1,0 +1,47 @@
+package EjerciciosArrayDimensional;
+
+import java.util.Scanner;
+
+/**
+ * - Pide 10 números por teclado y estos los alamacenas en un array
+ * - Pedirá dos posiciones llamadas inicial y final
+ * - inicial < final y ambos números están entre 0-9
+ * - el número de la posición inicial  pasa a la posición final rotando el resto de números 
+ * Ejercicio12
+ * @author Andrea
+ */
+public class Ejercicio12 {
+    public static void main(String[] args) {
+        //Creo el Scanner
+        Scanner sc = new Scanner(System.in);
+
+        //Arrays y variables
+        int []num=new int[10];
+        int []resultado=new int[10];
+        int []inicial= new int[10];
+        int [] fin = new int[10];  
+        
+        int posicion=0;
+        int contadorFin=0;
+        int contadorInicial=0;
+        int n=0;
+
+        //Pedimos los datos
+        System.out.println("Dime 10 números: ");
+        for(int i = 0 ; i<num.length;i++){
+            System.out.print("Posición "+i+" : ");
+            num[i]= sc.nextInt();
+        }
+
+        System.out.print("Indice: ");
+        for (int i =0; i<num.length;i++) {
+            System.out.printf("%4d", i);
+        }
+
+        //for-each para mostrar el valor del array 
+        System.out.print("\nValor: ");
+        for (int muestra : num) {
+            System.out.printf("%4d", muestra);
+        }
+    }
+}

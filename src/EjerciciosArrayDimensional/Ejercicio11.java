@@ -91,6 +91,7 @@ public class Ejercicio11 {
             System.out.printf("%4d", resultado[i]);
         }
         System.out.println();
-
+        
+        sc.close();
     }
 }
