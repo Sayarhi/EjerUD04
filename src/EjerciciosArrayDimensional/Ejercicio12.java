@@ -53,6 +53,8 @@ public class Ejercicio12 {
             fin[i]=sc.nextInt();
         }
 
+        //mirar cambios
+
         
     }
 }
