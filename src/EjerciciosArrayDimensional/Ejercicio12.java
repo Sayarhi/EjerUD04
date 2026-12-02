@@ -18,13 +18,12 @@ public class Ejercicio12 {
         //Arrays y variables
         int []num=new int[10];
         int []resultado=new int[10];
-        int []inicial= new int[10];
-        int [] fin = new int[10];  
         
         int posicion=0;
-        int contadorFin=0;
-        int contadorInicial=0;
+        int fin=0;
+        int inicial=0;
         int n=0;
+        boolean validacion=false;
 
         //Pedimos los datos
         System.out.println("Dime 10 números: ");
@@ -44,14 +43,26 @@ public class Ejercicio12 {
             System.out.printf("%4d", muestra);
         }
 
-        for(int i =0;i<num.length;i++){
+        //bucle do-while para la petición de datos que no salga del rango
+        do {
+            
             System.out.println("Dime el valor inicial que vamos a cambiar de posición: ");
-            inicial[i]=sc.nextInt();
-        }
-        for(int i =0;i<num.length;i++){
+            inicial=sc.nextInt();
+                       
             System.out.println("Dime el del final: ");
-            fin[i]=sc.nextInt();
-        }
+            fin=sc.nextInt();
+            
+
+            if (inicial <=9 && inicial >= 0 && fin >=0 && fin <=9) {
+               posicion = inicial;
+               n = fin;
+               validacion = true; //importante para salir de bucle
+            }else{
+                System.out.println("Tiene que ser entre los valores 0-9");
+            }
+
+        } while (!validacion);
+      
 
         //mirar cambios
 
