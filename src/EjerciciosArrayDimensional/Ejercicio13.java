@@ -52,7 +52,7 @@ public class Ejercicio13 {
         //Mostramos el array que corresponde según la opción elegida
         switch (opciones) {
             case "1":
-                for(int i =0;i>num.length;i++){
+                for(int i =0;i<num.length;i++){
                     if(num[i]==max){
                         System.out.print("**"+num[i]+"**");
                     }else{
@@ -61,7 +61,7 @@ public class Ejercicio13 {
                 }
                 break;
             case "2":
-                for(int i =0;i>num.length;i++){
+                for(int i =0;i<num.length;i++){
                     if(num[i]==mini){
                         System.out.print("**"+num[i]+"**");
                     }else{
