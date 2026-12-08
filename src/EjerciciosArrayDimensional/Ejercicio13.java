@@ -48,6 +48,33 @@ public class Ejercicio13 {
                 System.out.println("Lo sentimos, tiene que ser las opciones 1 o 2 ");
             }
         } while (!validacion);
+
+        //Mostramos el array que corresponde según la opción elegida
+        switch (opciones) {
+            case "1":
+                for(int i =0;i>num.length;i++){
+                    if(num[i]==max){
+                        System.out.print("**"+num[i]+"**");
+                    }else{
+                        System.out.print(num[i]+" ");
+                    }
+                }
+                break;
+            case "2":
+                for(int i =0;i>num.length;i++){
+                    if(num[i]==mini){
+                        System.out.print("**"+num[i]+"**");
+                    }else{
+                        System.out.print(num[i]+" ");
+                    }
+                }
+                break;
+            default:
+            System.out.println("Opción no válida");
+        }
+        System.out.println();
+
+        datos.close();
         
     }
 }
