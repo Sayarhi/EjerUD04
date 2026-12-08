@@ -18,8 +18,7 @@ public class Ejercicio13 {
         int [] num = new int[100];
         String opciones;
         boolean validacion=false;
-        int max;
-        int mini;
+        
 
         //Muestra del array con los números aleatorios
         for(int i=0;i<num.length;i++){
@@ -27,16 +26,27 @@ public class Ejercicio13 {
             System.out.print(num[i]+" ");
         }
 
+        //Búsqueda del máx y mini
+        int max=num[0];
+        int mini=num[0];
+        for(int i =1;i<num.length;i++){
+            if(num[i]>max){
+                max = num[i];
+            }
+            if(num[i]<mini){
+                mini=num[i];
+            }
+        }
+
+        //Petición de opciones y validación
         do {
             System.out.println("¿Qué quieres destacar? (1-máximo o 2-mínimo)");
             opciones=datos.nextLine();
-            if (opciones == "1") {
-                
-            } else if(opciones =="2") {
-                
-            } else{
-                System.out.println("Lo sentimos, tienen que ser la opción 1 -2.");
-            }  
+            if (opciones.equals("1")||opciones.equals("2")) {
+                validacion=true;
+            } else {
+                System.out.println("Lo sentimos, tiene que ser las opciones 1 o 2 ");
+            }
         } while (!validacion);
         
     }
