@@ -66,7 +66,6 @@ public class BuscaTesoro {
             System.out.println(" ----------\n 0 1 2 3 4\n");
 
             //petición de cordenadas(filas y columnas) con hasNextInt()
-            c = -1;
             while (c < 0 || c > 4) {
                 System.out.print("Columna: ");
                 if (datos.hasNextInt()) {
