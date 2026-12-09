@@ -24,7 +24,7 @@ public class Ejercicio02 {
         //petición de datos
         System.out.print("\nDime 20 números por casilla: \n");
         for(filas=0;filas<num.length;filas++){
-            for(columnas=0;columnas<num.length+1;columnas++){
+            for(columnas=0;columnas<num[filas].length;columnas++){
                 System.out.print("Casilla ["+ filas + "][" +columnas+"]: ");
                 num[filas][columnas]=datos.nextInt();
             }    
@@ -40,7 +40,9 @@ public class Ejercicio02 {
                 System.out.printf("%10d ",num[filas][columnas]);
             }
             System.out.println();
-       }
+        }
+
+        
 
 
     }
