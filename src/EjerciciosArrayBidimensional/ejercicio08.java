@@ -17,7 +17,7 @@ public class ejercicio08 {
         int columAlfil=-1;
         int filAlfil=-1;
 
-        //hacemos el tablero
+        //hacemos el tablero vacio
         for(int f=0;f<tablero.length;f++){
             for(int c =0;c<tablero[f].length;c++){
                 tablero[f][c]=VACIO;
@@ -27,7 +27,7 @@ public class ejercicio08 {
         //validacion de entrada
         while (columAlfil==-1||filAlfil==-1) {
             System.out.print("Introduzca la posición del alfil: ");
-            posicion=datos.next().trim().toLowerCase();
+            posicion=datos.next().trim().toLowerCase(); //
 
             if(posicion.length()==2){
                 char colChar=posicion.charAt(0);
