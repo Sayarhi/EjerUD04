@@ -17,7 +17,7 @@ public class ejercicio08 {
         int columAlfil=-1;
         int filAlfil=-1;
 
-        //hacemos el tablero vacio
+        //hacemos el tablero
         for(int f=0;f<tablero.length;f++){
             for(int c =0;c<tablero[f].length;c++){
                 tablero[f][c]=VACIO;
@@ -27,7 +27,7 @@ public class ejercicio08 {
         //validacion de entrada
         while (columAlfil==-1||filAlfil==-1) {
             System.out.print("Introduzca la posición del alfil: ");
-            posicion=datos.next().trim().toLowerCase(); //
+            posicion=datos.next().trim().toLowerCase();
 
             if(posicion.length()==2){
                 char colChar=posicion.charAt(0);
@@ -50,9 +50,10 @@ public class ejercicio08 {
         System.out.println("El álfil puede moverse a las siguientes posiciones: ");
         for(int f =0; f< tablero.length;f++){
             for(int c= 0; c<tablero[f].length;c++){
+                //dice --> excluye la casilla donde ya está el alfil,no es un mmovimiento a otra casilla
                 if(!(f==filAlfil && c==columAlfil)&& Math.abs(f-filAlfil) == Math.abs(c-columAlfil)){
                     tablero[f][c] = POSIBLE;
-                    
+
                     //convertimos los números de vuelta a tipo char con un casting
                     char letraCol=(char)('a'+c);
                     char letraFil= (char)('1'+f);
