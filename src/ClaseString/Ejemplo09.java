@@ -11,5 +11,27 @@ public class Ejemplo09 {
     public static void main(String[] args) {
         //Scanner
         Scanner datos= new Scanner(System.in);
+
+        //varibales
+        String texto;
+        String encriptado="";
+        int desp;
+
+        //Petición de datos
+        System.out.print("\nIntroduce una cadena de texto: ");
+        texto=datos.nextLine();
+        do {
+            System.out.print("Introduce un número entre el 1-25: ");
+            desp = datos.nextInt();
+        } while (desp<1||desp>25);
+        
+        for(int i =0;i<texto.length();i++){
+            char c=texto.charAt(i);
+            char nuevoChar=(char)(c+ desp);
+            encriptado=encriptado+nuevoChar;    
+        }
+
+        System.out.println("Frase encriptada: "+ encriptado);
+        datos.close();
     }
 }

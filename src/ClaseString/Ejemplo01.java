@@ -28,6 +28,6 @@ public class Ejemplo01 {
         } else {
             System.out.println("Ambas tienen la misma longitud: "+cad1.length());            
         }
-
+        datos.close();
     }
 }

@@ -23,7 +23,7 @@ public class Ejemplo05 {
 
         while (true) {
             System.out.print("\nEscribe una palabra para eliminar (o 'salir'para terminar): ");
-            palabra=datos.nextLine().toUpperCase();
+            palabra=datos.nextLine();
 
             if (palabra.equalsIgnoreCase("salir")) {
                 break;

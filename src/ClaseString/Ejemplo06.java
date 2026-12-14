@@ -11,6 +11,28 @@ public class Ejemplo06 {
         //Scanner
         Scanner datos= new Scanner(System.in);
 
+        //arrays y variables
+        String parrafo="El perro corre  por el parque. \n"+
+                        "El perro es muy jugueton.\n"+
+                        "Todos quieren al perro." ;
+        String vieja;
+        String nueva;
+        String resultado;
+        
+        //Petición de datos
+        System.out.println("--- PARRAFO ORIGINAL ---");
+        System.out.println(parrafo);
+
+        System.out.print("\nPalabra que quieres sustituir: ");
+        vieja=datos.nextLine();
+
+        System.out.print("Nueva palabra: ");
+        nueva=datos.nextLine();
+
+        resultado=parrafo.replace(vieja, nueva);
+
+        System.out.println("--- PARRAFO ORIGINAL ---");
+        System.out.println(resultado);
         datos.close();
     }
 }
