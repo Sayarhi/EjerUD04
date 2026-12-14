@@ -13,7 +13,6 @@ public class ImportanteEjemplo {
         final String SUR = "javalen, len, len";
 
         String entradaOpcion = "";
-        int opcion = -1; //lo ponemos a 0 porque si no se saldría diréctamente del programa
         boolean salir = false;
 
         int[][] matriz = new int[TAM][TAM];
@@ -43,14 +42,11 @@ public class ImportanteEjemplo {
 
             switch (entradaOpcion) {
                 case "0":
-                    opcion = 0;
                     salir = true;
                     System.out.println("Saliendo del programa...");
                     break;
 
                 case "1":
-                    opcion = 1;
-
                     //reiniciamos variables y arrays de la matriz
                     matriz = new int[TAM][TAM];
                     sumaFilas = new int[TAM];
@@ -131,8 +127,6 @@ public class ImportanteEjemplo {
                     break;
 
                 case "2":
-                    opcion = 2;
-
                     // traductor javalandia
                     System.out.println("Bienvenido a JAVALANDIA: Javalin, javalon ------- javalen, len, len");
                     System.out.print("Escriba una frase: ");
