@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class ImportanteEjemplo {
     public static void main(String[] args) {
-//Scanner
+        //Scanner
         Scanner datos = new Scanner(System.in);
 
         //arrays y variables
