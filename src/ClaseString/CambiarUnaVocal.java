@@ -45,9 +45,9 @@ public class CambiarUnaVocal {
             }
         } while (entradaNueva.length() != 1);
 
-        //preparamos minuscula, mayuscula y reemplazo
+        String vocalMayusTexto = entradaVocal.toUpperCase();
         vocalMinus = entradaVocal.charAt(0);
-        vocalMayus = Character.toUpperCase(vocalMinus);
+        vocalMayus = vocalMayusTexto.charAt(0);
         letraNueva = entradaNueva.charAt(0);
 
         //recorremos la frase y cambiamos solo la vocal elegida
@@ -55,7 +55,7 @@ public class CambiarUnaVocal {
             char actual = frase.charAt(i);
 
             if (actual == vocalMinus || actual == vocalMayus) {
-                resultado = resultado + letraNueva;
+                resultado = resultado + letraNueva; //----> resultado += letraNueva;
             } else {
                 resultado = resultado + actual;
             }

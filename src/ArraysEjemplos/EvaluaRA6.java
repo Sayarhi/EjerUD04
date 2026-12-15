@@ -61,40 +61,33 @@ public class EvaluaRA6 {
                     //pedimos los elementos de la matriz 3x3 con String y contains
                     for (int f = 0; f < matriz.length; f++) {
                         for (int c = 0; c < matriz[f].length; c++) {
-                            numeroValido = false;
-                            while (!numeroValido) {
+                            do {
                                 System.out.print("Elemento [" + f + "] [" + c + "]: ");
                                 entradaNum = datos.nextLine().trim();
+                                numeroValido = entradaNum.length() > 0;
+                                inicio = 0;
 
-                                if (entradaNum.length() > 0) {
-                                    inicio = 0;
-                                    if (entradaNum.charAt(0) == '-' || entradaNum.charAt(0) == '+') {
-                                        if (entradaNum.length() > 1) {
-                                            inicio = 1;
-                                            numeroValido = true;
-                                        } else {
-                                            numeroValido = false;
-                                        }
+                                if (numeroValido && (entradaNum.charAt(0) == '-' || entradaNum.charAt(0) == '+')) {
+                                    if (entradaNum.length() == 1) {
+                                        numeroValido = false;
                                     } else {
-                                        numeroValido = true;
+                                        inicio = 1;
                                     }
-
-                                    for (int i = inicio; i < entradaNum.length() && numeroValido; i++) {
-                                        String caracterActual = String.valueOf(entradaNum.charAt(i));
-                                        if (!DIGITOS.contains(caracterActual)) {
-                                            numeroValido = false;
-                                        }
-                                    }
-                                } else {
-                                    numeroValido = false;
                                 }
 
-                                if (numeroValido) {
-                                    matriz[f][c] = Integer.parseInt(entradaNum);
-                                } else {
+                                for (int i = inicio; i < entradaNum.length() && numeroValido; i++) {
+                                    String caracterActual = String.valueOf(entradaNum.charAt(i));
+                                    if (!DIGITOS.contains(caracterActual)) {
+                                        numeroValido = false;
+                                    }
+                                }
+
+                                if (!numeroValido) {
                                     System.out.println("Error: introduce un número entero.");
                                 }
-                            }
+                            } while (!numeroValido);
+
+                            matriz[f][c] = Integer.parseInt(entradaNum);
                         }
                     }
 
