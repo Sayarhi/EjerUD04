@@ -17,8 +17,9 @@ public class ArrayForEach {
         }
         System.out.println("Tus notas son: ");
         for (double n : nota) {
-            System.out.print(n+" ");
-            suma += n;
+            int conversion=(int)(n);
+            System.out.print(conversion+" ");
+            suma += conversion;
         }
         System.out.println("\nLa media es "+suma/4);
     }
