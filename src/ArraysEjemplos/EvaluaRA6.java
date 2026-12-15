@@ -1,162 +1,194 @@
 package ArraysEjemplos;
+
 import java.util.Scanner;
 
-/**
- * Clase principal EvaluaRA6 (1º DAM).
- */
 public class EvaluaRA6 {
-
     public static void main(String[] args) {
-        final int OPCION_SALIR = 0;
-        final int OPCION_MATRIZ = 1;
-        final int OPCION_TRADUCTOR = 2;
-        final int TAM = 3;
+        //Scanner
+        Scanner datos = new Scanner(System.in);
 
+        //arrays y variables
+        final int TAM = 3;
         final String NORTE = "Javalin, javalon";
         final String SUR = "javalen, len, len";
+        final String DIGITOS = "0123456789";
 
-        Scanner sc = new Scanner(System.in);
-        int opcion = -1;
+        String entradaOpcion = "";
+        boolean salir = false;
 
+        int[][] matriz = new int[TAM][TAM];
+        int[] sumaFilas = new int[TAM];
+        int[] sumaCols = new int[TAM];
+        int diag1 = 0;
+        int diag2 = 0;
+        int sumaTotal = 0;
+        double sumaDouble = 0.0;
+        int totalEntero = 0;
+        boolean esMagica = true;
+
+        String entradaNum = "";
+        boolean numeroValido = false;
+        int inicio = 0;
+
+        String frase = "";
+        String mensaje = "";
+
+        //menu principal
         do {
-            boolean opcionValida = false;
-            while (!opcionValida) {
-                System.out.println("MENU");
-                System.out.println("0- Salir");
-                System.out.println("1- Matriz Mágica");
-                System.out.println("2- Traductor Javalandia");
-                System.out.print("Elija opción: ");
-                String entradaOpcion = sc.nextLine().trim();
+            System.out.println("MENU");
+            System.out.println("0- Salir");
+            System.out.println("1- Matriz Mágica");
+            System.out.println("2- Traductor Javalandia");
+            System.out.print("Elija opción: ");
+            entradaOpcion = datos.nextLine().trim();//.trim()evita los espacios en blanco, los elimina
 
-                try {
-                    opcion = Integer.parseInt(entradaOpcion);
-                    if (opcion == OPCION_SALIR || opcion == OPCION_MATRIZ || opcion == OPCION_TRADUCTOR) {
-                        opcionValida = true;
-                    } else {
-                        System.out.println("Opción no válida. Solo se permiten 0, 1 y 2. Inténtelo de nuevo.\n");
-                    }
-                } catch (NumberFormatException e) {
-                    System.out.println("Entrada no válida (no introduzca letras ni decimales). Inténtelo de nuevo.\n");
-                }
-            }
+            switch (entradaOpcion) {
+                case "0":
+                    salir = true;
+                    System.out.println("Saliendo del programa...");
+                    break;
 
-            if (opcion == OPCION_MATRIZ) {
-                int[][] matriz = new int[TAM][TAM];
+                case "1":
+                    //reiniciamos variables y arrays de la matriz
+                    matriz = new int[TAM][TAM];
+                    sumaFilas = new int[TAM];
+                    sumaCols = new int[TAM];
+                    diag1 = 0;
+                    diag2 = 0;
+                    sumaTotal = 0;
+                    esMagica = true;
 
-                for (int fila = 0; fila < TAM; fila++) {
-                    for (int col = 0; col < TAM; col++) {
-                        boolean numeroValido = false;
-                        while (!numeroValido) {
-                            System.out.print("Elemento [" + fila + "] [" + col + "]: ");
-                            String entradaNum = sc.nextLine().trim();
+                    //pedimos los elementos de la matriz 3x3 con String y contains
+                    for (int f = 0; f < matriz.length; f++) {
+                        for (int c = 0; c < matriz[f].length; c++) {
+                            numeroValido = false;
+                            while (!numeroValido) {
+                                System.out.print("Elemento [" + f + "] [" + c + "]: ");
+                                entradaNum = datos.nextLine().trim();
 
-                            try {
-                                matriz[fila][col] = Integer.parseInt(entradaNum);
-                                numeroValido = true;
-                            } catch (NumberFormatException e) {
-                                System.out.println("Valor no válido. Introduzca un número entero e inténtelo de nuevo.");
+                                if (entradaNum.length() > 0) {
+                                    inicio = 0;
+                                    if (entradaNum.charAt(0) == '-' || entradaNum.charAt(0) == '+') {
+                                        if (entradaNum.length() > 1) {
+                                            inicio = 1;
+                                            numeroValido = true;
+                                        } else {
+                                            numeroValido = false;
+                                        }
+                                    } else {
+                                        numeroValido = true;
+                                    }
+
+                                    for (int i = inicio; i < entradaNum.length() && numeroValido; i++) {
+                                        String caracterActual = String.valueOf(entradaNum.charAt(i));
+                                        if (!DIGITOS.contains(caracterActual)) {
+                                            numeroValido = false;
+                                        }
+                                    }
+                                } else {
+                                    numeroValido = false;
+                                }
+
+                                if (numeroValido) {
+                                    matriz[f][c] = Integer.parseInt(entradaNum);
+                                } else {
+                                    System.out.println("Error: introduce un número entero.");
+                                }
                             }
                         }
                     }
-                }
 
-                int[] sumaFilas = new int[TAM];
-                int[] sumaCols = new int[TAM];
-                int diagPrincipal = 0;
-                int diagSecundaria = 0;
-
-                for (int i = 0; i < TAM; i++) {
-                    for (int j = 0; j < TAM; j++) {
-                        sumaFilas[i] = sumaFilas[i] + matriz[i][j];
-                        sumaCols[j] = sumaCols[j] + matriz[i][j];
+                    //calculamos sumas de filas, columnas y diagonales
+                    for (int f = 0; f < matriz.length; f++) {
+                        for (int c = 0; c < matriz[f].length; c++) {
+                            sumaFilas[f] += matriz[f][c];
+                            sumaCols[c] += matriz[f][c];
+                        }
+                        diag1 += matriz[f][f];
+                        diag2 += matriz[f][matriz.length - 1 - f];
                     }
-                    diagPrincipal = diagPrincipal + matriz[i][i];
-                    diagSecundaria = diagSecundaria + matriz[i][TAM - 1 - i];
-                }
 
-                // Uso obligatorio de for-each
-                int sumaTotal = 0;
-                for (int[] filaActual : matriz) {
-                    for (int valor : filaActual) {
-                        sumaTotal = sumaTotal + valor;
+                    //recorrido for-each para sumar todos los elementos
+                    for (int[] filaActual : matriz) {
+                        for (int valor : filaActual) {
+                            sumaTotal += valor;
+                        }
                     }
-                }
 
-                // Conversión explícita de tipo
-                double sumaDouble = sumaTotal;
-                int sumaEntera = (int) sumaDouble;
+                    //conversion explicita de tipo
+                    sumaDouble = sumaTotal;
+                    totalEntero = (int) sumaDouble;
 
-                // Pintar matriz y sumatorios
-                System.out.println();
-                for (int i = 0; i < TAM; i++) {
-                    for (int j = 0; j < TAM; j++) {
-                        System.out.print(matriz[i][j] + "\t");
+                    //pintamos la matriz y los sumatorios
+                    System.out.println();
+                    for (int f = 0; f < matriz.length; f++) {
+                        for (int c = 0; c < matriz[f].length; c++) {
+                            System.out.print(matriz[f][c] + "\t");
+                        }
+                        System.out.println("| " + sumaFilas[f]);
                     }
-                    System.out.println("| " + sumaFilas[i]);
-                }
+                    System.out.println("------------------------");
+                    for (int c = 0; c < TAM; c++) {
+                        System.out.print(sumaCols[c] + "\t");
+                    }
+                    System.out.println("| D1:" + diag1 + " D2:" + diag2 + " (Total:" + totalEntero + ")");
 
-                System.out.println("------------------------");
-                for (int j = 0; j < TAM; j++) {
-                    System.out.print(sumaCols[j] + "\t");
-                }
-                System.out.println("| D1:" + diagPrincipal + " D2:" + diagSecundaria + " (Total:" + sumaEntera + ")");
-
-                // Comprobar si es mágica
-                boolean esMagica = true;
-                if (diagPrincipal != diagSecundaria) {
-                    esMagica = false;
-                }
-                for (int sf : sumaFilas) {
-                    if (sf != diagPrincipal) {
+                    //comprobamos si es matriz magica
+                    if (diag1 != diag2) {
                         esMagica = false;
                     }
-                }
-                for (int scCol : sumaCols) {
-                    if (scCol != diagPrincipal) {
-                        esMagica = false;
+                    for (int sf : sumaFilas) {
+                        if (sf != diag1) {
+                            esMagica = false;
+                        }
                     }
-                }
+                    for (int sc : sumaCols) {
+                        if (sc != diag1) {
+                            esMagica = false;
+                        }
+                    }
 
-                if (esMagica) {
-                    System.out.println("La matriz es mágica");
-                } else {
-                    System.out.println("La matriz no es mágica");
-                }
-            } else if (opcion == OPCION_TRADUCTOR) {
-                System.out.println("Bienvenido a JAVALANDIA: Javalin, javalon ------- javalen, len, len");
-                System.out.print("Escriba una frase: ");
-                String frase = sc.nextLine();
+                    if (esMagica) {
+                        System.out.println("La matriz es mágica");
+                    } else {
+                        System.out.println("La matriz no es mágica");
+                    }
+                    break;
 
-                boolean esJavalandia = false;
+                case "2":
+                    // traductor javalandia
+                    System.out.println("Bienvenido a JAVALANDIA: Javalin, javalon ------- javalen, len, len");
+                    System.out.print("Escriba una frase: ");
+                    frase = datos.nextLine();
 
-                if (frase.startsWith(NORTE)) {
-                    String resto = frase.substring(NORTE.length());
-                    if (resto.startsWith(" ") && resto.trim().length() > 0) {
+                    // Si empieza por la coletilla del norte seguida de espacio
+                    if (frase.startsWith(NORTE + " ")) {
+                        // Quitamos la coletilla del norte y limpiamos espacios sobrantes
+                        mensaje = frase.substring(NORTE.length()).trim();
                         System.out.println("Usted habla Javalandia");
-                        System.out.println("El traductor dice: " + resto.trim());
-                        esJavalandia = true;
-                    }
-                }
+                        System.out.println("El traductor dice: " + mensaje);
 
-                if (!esJavalandia && frase.endsWith(SUR)) {
-                    String inicio = frase.substring(0, frase.length() - SUR.length());
-                    if (inicio.endsWith(" ") && inicio.trim().length() > 0) {
+                    // Si termina por espacio y la coletilla del sur
+                    } else if (frase.endsWith(" " + SUR)) {
+                        // Cortamos hasta donde empieza la coletilla del sur y limpiamos espacios sobrantes
+                        mensaje = frase.substring(0, frase.length() - SUR.length()).trim();
                         System.out.println("Usted habla Javalandia");
-                        System.out.println("El traductor dice: " + inicio.trim());
-                        esJavalandia = true;
-                    }
-                }
+                        System.out.println("El traductor dice: " + mensaje);
 
-                if (!esJavalandia) {
-                    System.out.println("No es idioma de Javalandia");
-                }
-            } else if (opcion == OPCION_SALIR) {
-                System.out.println("Saliendo del programa...");
+                    // Si no cumple ninguno de los dos casos
+                    } else {
+                        System.out.println("No es idioma de Javalandia");
+                    }
+                    break;
+
+                default:
+                    System.out.println("Opción no válida. Solo se permiten 0, 1 y 2.");
+                    break;
             }
 
             System.out.println();
-        } while (opcion != OPCION_SALIR);
+        } while (!salir);
 
-        sc.close();
+        datos.close();
     }
 }
